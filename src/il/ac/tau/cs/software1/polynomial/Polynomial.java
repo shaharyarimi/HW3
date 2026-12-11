@@ -81,8 +81,28 @@
 		* @post: this polynomial and the given polynomial are not changed
 		*/
 		public Polynomial adds(Polynomial polynomial) {
-			// TODO (Question 3): implement
-			return null;
+			int given = polynomial.getDegree();
+			int min = Math.min(given, this.getDegree());
+			int max = Math.max(given, this.getDegree());
+			double[] sum = new double[max+1];
+			for (int i =0; i<= min;i++)
+			{
+				sum[i] = polynomial.getCoefficient(i)+ this.coefficients[i];
+			}
+			if (this.getDegree()>given)
+			{
+				for(int i = min+1;i<=this.getDegree();i++){
+					sum[i] = this.coefficients[i];
+				}
+
+			}
+			else{
+				for(int i = min+1;i<=given;i++){
+					sum[i] = polynomial.getCoefficient(i);
+				}
+			}
+			Polynomial s = new Polynomial(sum);
+			return s;
 		}
 
 		/*
@@ -91,8 +111,14 @@
 		* @post: this polynomial is not changed
 		*/
 		public Polynomial multiply(double a) {
-			// TODO (Question 3): implement
-			return null;
+			Polynomial mult;
+			double [] newOne = new double[this.getDegree()+1];
+			for (int i =0; i<=this.getDegree();i++)
+			{
+				newOne[i] = a*this.getCoefficient(i);
+			}
+			mult = new Polynomial(newOne);
+			return mult;
 		}
 
 		/*
